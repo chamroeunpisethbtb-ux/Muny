@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boss Shop</title>
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+/* Header */
+header {
+  background: black;
+  color: white;
+  padding: 15px;
+  display: flex;
+  gap: 20px;
+}
+header a {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Home Section */
+.shopBtn {
+  background-color: #ff6600;
+  color: white;
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 20px;
+}
+.shopBtn:hover {
+  background-color: #e65c00;
+  transform: scale(1.05);
+}
+
+/* Products */
+.container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.orderBtn {
+  background: green;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+#cartBox,#orderBox {
+  display: none;
+  padding: 20px;
+}
+.itemRow {
+  background: white;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* Order Header */
+.orderHeader {
+  background-color: #333;
+  color: #fff;
+  padding: 15px 20px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  text-align: center;
+  font-size: 24px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a onclick="showHome()">Home</a>
+  <a onclick="showShoes()">Shoes</a>
+  <a onclick="showShirts()">Shirt</a>
+  <a onclick="showPants()">Pants</a>
+  <a onclick="showHats()">Hat</a>
+  <a onclick="showCart()">Order</a>
+</header>
+
+<!-- Home Page -->
+<div id="homePage">
+  <section style="background:#000;color:#fff;padding:60px;text-align:center">
+    <h1 style="font-size:48px;margin-bottom:10px">Boss Shop</h1>
+    <p style="font-size:20px">Shoes • Shirts • Pants • Hats</p>
+    <button class="shopBtn" onclick="showShoes()">Shop Now</button>
+  </section>
+  <section style="padding:40px">
+    <h2 style="text-align:center;margin-bottom:30px">Price Products</h2>
+    <div class="container">
+      <div class="card"><img src="img/nike.jpg"><h3>Nike Air</h3><p></p></div>
+      <div class="card"><img src="img/ahvkmav.jpg"><h3>T‑Shirt Black</h3><p></p></div>
+      <div class="card"><img src="img/bluekhor.jpg"><h3>Jeans Blue</h3><p></p></div>
+    </div>
+  </section>
+</div>
+
+<!-- Product Pages -->
+<div id="shoePage" class="container" style="display:none"></div>
+<div id="shirtPage" class="container" style="display:none"></div>
+<div id="pantPage" class="container" style="display:none"></div>
+<div id="hatPage" class="container" style="display:none"></div>
+
+<!-- Cart and Order -->
+<div id="cartBox"></div>
+<div id="orderBox"></div>
+
+<script>
+// DATA
+const shoes=[{id:1,name:'Nike Air',price:120,sizes:[40,41,42],img:'img/nike.jpg'},
+{id:2,name:'Adidas Pro',price:90,sizes:[39,40,41],img:'img/add.jpg'},
+{id:3,name:'Puma Runner',price:110,sizes:[40,41,42],img:'img/Puma Runner.jpg'},
+{id:4,name:'Nike Zoom',price:130,sizes:[41,42,43],img:'img/Nike Zoom.jpg'},
+{id:5,name:'Reebok Flex',price:85,sizes:[39,40,41],img:'img/Puma Runner.jpg'},
+{id:6,name:'Asics Speed',price:125,sizes:[40,41,42],img:'img/Asics Speed.jpg'},
+{id:7,name:'NB Fresh',price:100,sizes:[40,41,42],img:'img/NB Fresh.jpg'},
+{id:8,name:'Fila Run',price:95,sizes:[39,40,41],img:'img/Fila Run.jpg'},
+{id:9,name:'Skechers Go',price:105,sizes:[40,41,42],img:'img/Skechers Go.jpg'},
+{id:10,name:'Jordan Fly',price:150,sizes:[41,42,43],img:'img/Jordan Fly.jpg'}];
+
+const shirts=[{id:11,name:'T-Shirt Black',price:25,sizes:['S','M','L','XL'],img:'img/ahvkmav.jpg'},
+{id:12,name:'T-Shirt White',price:22,sizes:['S','M','L','XL'],img:'img/Ahvsor.jpg'},
+{id:13,name:'Polo Shirt',price:30,sizes:['M','L','XL'],img:'img/polo.jpg'},
+{id:14,name:'Sport Tee',price:28,sizes:['S','M','L'],img:'img/sport.jpg'},
+{id:15,name:'T-shirt Nike',price:27,sizes:['M','L','XL'],img:'img/ahvnike.jpg'},
+{id:16,name:'Slim Shirt',price:32,sizes:['S','M','L'],img:'img/Slim Shirt.jpg'},
+{id:17,name:'Graphic Tee',price:26,sizes:['S','M','L','XL'],img:'img/Graphic Tee.jpg'},
+{id:18,name:'Long Sleeve',price:29,sizes:['M','L','XL'],img:'img/Long Sleeve.jpg'},
+{id:19,name:'Cotton Shirt',price:24,sizes:['S','M','L'],img:'img/Cotton Shirt.jpg'},
+{id:20,name:'Premium Tee',price:35,sizes:['M','L','XL'],img:'img/Premium Tee.jpg'}];
+
+const pants=[
+{id:21,name:'Jeans Blue',price:40,sizes:[30,32,34,36],img:'img/bluekhor.jpg'},
+{id:22,name:'Jeans Black',price:45,sizes:[30,32,34,36],img:'img/Jeans Black.jpg'},
+{id:23,name:'Chino Pants',price:38,sizes:[30,32,34],img:'img/Chino Pants.jpg'},
+{id:24,name:'Cargo Pants',price:42,sizes:[30,32,34,36],img:'img/Cargo Pants.jpg'},
+{id:25,name:'Short Pants',price:28,sizes:[30,32,34],img:'img/Short Pants.jpg'},
+{id:26,name:'Jogger Pants',price:35,sizes:[30,32,34],img:'img/Jogger Pants.jpg'},
+{id:27,name:'Slim Jeans',price:44,sizes:[30,32,34],img:'img/Slim Jeans.jpg'},
+{id:28,name:'Regular Jeans',price:39,sizes:[30,32,34,36],img:'img/Regular Jeans.jpg'},
+{id:29,name:'Work Pants',price:41,sizes:[32,34,36],img:'img/Work Pants.jpg'},
+{id:30,name:'Denim Pants',price:46,sizes:[30,32,34,36],img:'img/Denim Pants.jpg' }];
+
+const hats=[
+{id:31,name:'Cap Nike',price:15,img:'img/Cap Nike.jpg'},
+{id:32,name:'Cap Adidas',price:18,img:'img/Cap Adidas.jpg'},
+{id:33,name:'Cap Puma',price:16,img:'img/Cap Puma.jpg'},
+{id:34,name:'Bucket Hat',price:20,img:'img/Bucket Hat.jpg'},
+{id:35,name:'Snapback',price:22,img:'img/Snapback.jpg'},
+{id:36,name:'Sport Cap',price:17,img:'img/Sport Cap.jpg'},
+{id:37,name:'Classic Hat',price:14,img:'img/Classic Hat.jpg'},
+{id:38,name:'Street Cap',price:19,img:'img/Street Cap.jpg'},
+{id:39,name:'Logo Cap',price:21,img:'img/Logo Cap.jpg'},
+{id:40,name:'Premium Hat',price:25,img:'img/Premium Hat.jpg'}];
+
+// ELEMENTS
+const homePage=document.getElementById('homePage');
+const shoePage=document.getElementById('shoePage');
+const shirtPage=document.getElementById('shirtPage');
+const pantPage=document.getElementById('pantPage');
+const hatPage=document.getElementById('hatPage');
+const cartBox=document.getElementById('cartBox');
+const orderBox=document.getElementById('orderBox');
+
+let cart=[];
+
+function hideAll(){
+ homePage.style.display='none';
+ shoePage.style.display='none';
+ shirtPage.style.display='none';
+ pantPage.style.display='none';
+ hatPage.style.display='none';
+ cartBox.style.display='none';
+ orderBox.style.display='none';
+}
+
+function showHome(){hideAll();homePage.style.display='block'}
+
+function showShoes(){hideAll();shoePage.style.display='grid';shoePage.innerHTML='';
+shoes.forEach(s=>{shoePage.innerHTML+=`
+<div class='card'>
+<img src='${s.img}'>
+<h3>${s.name}</h3>
+<p>$${s.price}</p>
+<select id='size${s.id}'>
+<option value="">Select size</option>
+${s.sizes.map(z=>`<option value="${z}">${z}</option>`).join('')}
+</select><br><br>
+<button class='btn' onclick='addToCart(${s.id},"shoe")'>Add</button>
+</div>`;});}
+
+function showShirts(){hideAll();shirtPage.style.display='grid';shirtPage.innerHTML='';
+shirts.forEach(s=>{shirtPage.innerHTML+=`
+<div class='card'>
+<img src='${s.img}'>
+<h3>${s.name}</h3>
+<p>$${s.price}</p>
+<select id='size${s.id}'>
+<option value="">Select size</option>
+${s.sizes.map(z=>`<option value="${z}">${z}</option>`).join('')}
+</select><br><br>
+<button class='btn' onclick='addToCart(${s.id},"shirt")'>Add</button>
+</div>`;});}
+
+function showPants(){hideAll();pantPage.style.display='grid';pantPage.innerHTML='';
+pants.forEach(p=>{pantPage.innerHTML+=`
+<div class='card'>
+<img src='${p.img}'>
+<h3>${p.name}</h3>
+<p>$${p.price}</p>
+<select id='size${p.id}'>
+<option value="">Select size</option>
+${p.sizes.map(z=>`<option value="${z}">${z}</option>`).join('')}
+</select><br><br>
+<button class='btn' onclick='addToCart(${p.id},"pant")'>Add</button>
+</div>`;});}
+
+function showHats(){hideAll();hatPage.style.display='grid';hatPage.innerHTML='';
+hats.forEach(h=>{hatPage.innerHTML+=`
+<div class='card'>
+<img src='${h.img}'>
+<h3>${h.name}</h3>
+<p>$${h.price}</p>
+<button class='btn' onclick='addToCart(${h.id},"hat")'>Add</button>
+</div>`;});}
+
+function addToCart(id,type){
+ let item,size=null;
+ if(type==='shoe'){const s=shoes.find(x=>x.id===id);size=document.getElementById('size'+id).value; if(!size){alert('Please select size'); return;} item={...s,size};}
+ if(type==='shirt'){const s=shirts.find(x=>x.id===id);size=document.getElementById('size'+id).value;if(!size){alert('Please select size'); return;} item={...s,size};}
+ if(type==='pant'){const p=pants.find(x=>x.id===id);size=document.getElementById('size'+id).value;if(!size){alert('Please select size'); return;} item={...p,size};}
+ if(type==='hat'){const h=hats.find(x=>x.id===id);item={...h};}
+
+ const exist=cart.find(c=>c.id===item.id && c.size===item.size);
+ if(exist){if(exist.qty>=10){alert('Maximum 10 items per product');return;}exist.qty++;} else {item.qty=1;cart.push(item);}
+ alert('Added to cart');
+}
+
+function showCart(){
+ hideAll();
+ cartBox.style.display='block';
+ if(cart.length===0){cartBox.innerHTML='<h2>Your Order</h2><p>No items yet</p>'; return;}
+ cartBox.innerHTML='<h2>Your Order</h2>';
+ cart.forEach((c,i)=>{cartBox.innerHTML+=`
+<div class='itemRow'>
+<h3>${c.name}</h3>
+<p>Price: $${c.price}</p>
+${c.size?`<p>Size: ${c.size}</p>`:''}
+<p>Qty: ${c.qty}</p>
+<p>Total: $${c.price * c.qty}</p>
+<button class='orderBtn' onclick='order(${i})'>Order</button>
+</div>`;});
+}
+
+function order(i){
+ const o=cart[i];
+ cartBox.style.display='none';
+ orderBox.style.display='block';
+ orderBox.innerHTML=`
+<div class='orderHeader'><h2>Order Summary</h2></div>
+<p>Name: ${o.name}</p>
+<p>Price: $${o.price}</p>
+${o.size?`<p>Size: ${o.size}</p>`:''}
+<p>Quantity: ${o.qty}</p>
+<p><b>Total: $${o.price*o.qty}</b></p>
+<select>
+<option>Pay by Card</option>
+<option>Cash</option>
+</select><br><br>
+<button class='btn' onclick='confirmOrder()'>Confirm</button>`;
+}
+
+function confirmOrder(){alert('Order Sent Successfully!'); cart=[]; showHome();}
+</script>
+</body>
+</html>
